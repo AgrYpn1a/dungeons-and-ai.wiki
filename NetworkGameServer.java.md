@@ -22,6 +22,70 @@ All the remote actions that client may invoke are specified in the interface `IN
     public void endTurn(UUID playerId) throws RemoteException;
 ```
 
+Here is our initial point, once clients are connected to the server and are in a match, they will register themselves to the server:
+```java
+	@Override
+	public synchronized void registerClient(INetworkGameClient client) throws RemoteException {
+		if(clients.containsKey(client.getId())) {
+			// TODO: Something bad is going on
+			logger.error("NetworkGameClient with id already registered. Problematic id: " + client.getId());
+			return;
+		}
+
+		// Assign first connected player as the current player
+		if(currentPlayer == null) {
+			currentPlayer = client.getId();
+		}
+
+		// Register client
+		clients.put(client.getId(), client);
+
+		logger.info("NetworkGameClient successfully registered with id: " + client.getId() + " # of clients " + clients.entrySet().size());
+
+		// Spawn players when all clients are connected
+		if(clients.entrySet().size() == GameMatch.NUM_OF_MATCH_PLAYERS) {
+			logger.info("Spawning players...");
+
+			UUID p1NetId = UUID.randomUUID();
+			// PawnData p1PawnData = new PawnData();
+			// p1PawnData .health = 10;
+
+			UUID p2NetId = UUID.randomUUID();
+			// PawnData p2PawnData = new PawnData();
+			// p2PawnData.health = 10;
+
+			try {
+				INetworkGameClient client1 = (INetworkGameClient) clients.values().toArray()[0];
+				UUID p1Id = (UUID)clients.keySet().toArray()[0];
+				NetworkPawn netPawn1 = new NetworkPawn(p1NetId);
+				netPawn1.setOwnerId(p1Id);
+				spawnPawn(
+					netPawn1,
+					new Vector2(0, 0),
+					p1Id,
+					true);
+
+				INetworkGameClient client2 = (INetworkGameClient) clients.values().toArray()[1];
+				UUID p2Id = (UUID)clients.keySet().toArray()[1];
+				NetworkPawn netPawn2 = new NetworkPawn(p2NetId);
+				netPawn2.setOwnerId(p2Id);
+				spawnPawn(
+					netPawn2 ,
+					new Vector2(World.WORLD_SIZE - 1, World.WORLD_SIZE - 1),
+					p2Id,
+					true);
+
+
+				client1.onGenerateWorld(World.getInstance().exportWorld());
+				client2.onGenerateWorld(World.getInstance().exportWorld());
+			} catch(Exception e) {
+				logger.error(e.getMessage());
+			}
+		}
+
+	}
+```
+
 There are also few of the server-side only methods, defined in the server class only - not to be invoked remotely. As already mentioned, the core gameplay logic is executed on the server and so all possible user actions are defined in the current class. For example, the most complex one, user action:
 
 ```java
