@@ -66,3 +66,18 @@ The following code generates a world, it relies on simple random number generato
         isInit = true;
     }
 ```
+
+A path cost calculator used to determine how much of the desired path user may travel:
+```java
+    public int getPathCost(Queue<Vector2> path) {
+        int cost = 0;
+
+        for(Vector2 pos : path) {
+            Tile t = getTileAtPoint(pos);
+            int currCost = 1 * t.getCostModifier();
+            cost += currCost;
+        }
+
+        return cost;
+    }
+```
