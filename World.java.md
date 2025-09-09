@@ -1,7 +1,7 @@
 # `World.java`
 This is a core class that manages the world. generates tiles, converts coordinates and similar. We will describe only a few interesting points. 
 
-The following code generates a world, it relies on simple random number generator to spawn a few obstacles and utilises power of [A*]() pathfinding algorithm go add some moss on the terrain to make it more interesting:
+The following code generates a world, it relies on simple random number generator to spawn a few obstacles and utilises power of [A*]() pathfinding algorithm to add some moss on the terrain to make it more interesting:
 ```java
     public void generateWorld() {
         tiles = new Tile[WORLD_SIZE][WORLD_SIZE];
