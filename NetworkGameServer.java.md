@@ -155,7 +155,7 @@ There are also few of the server-side only methods, defined in the server class 
 		return EPlayerActionResult.NotEnoughActionPoints;
 	}
 ```
-This class will synchronise gameplay elements like player's action points, and the pawns are self synced through [[`NetworkPawn.java`]].
+This class will synchronise gameplay elements like player's action points, and the pawns are self synced through [`NetworkPawn.java`(NetworkPawn.java).
 
 Another interesting point is spawning of players:
 
