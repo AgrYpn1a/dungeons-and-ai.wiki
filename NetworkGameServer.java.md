@@ -147,4 +147,4 @@ For further reference on
 ```java
   client.onPawnPositionChange(netPawnId, newPosition);
 ```
-see the [[`NetworkGameClient.java`]].
+see the [`NetworkGameClient.java`](NetworkGameClient.java).
