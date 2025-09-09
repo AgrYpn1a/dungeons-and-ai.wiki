@@ -3,6 +3,7 @@
    - [[Engine.java]]   
    - [[World.java]]
    - [[Pawn.java]]
+   - [[AStar.java]]
 
 ### [[Networking]]
    - [[NetworkPawn.java]]
