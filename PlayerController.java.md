@@ -13,6 +13,50 @@ Class that handles user's interaction with the game as well as certain gameplay 
 ```
 to ensure single instance of the controller per game instance.
 
+Here's how we will initialise the player controller and register relevant callbacks in order to be able to react on actual input:
+
+```java
+    public PlayerController() {
+        input = new PlayerInput();
+
+        input.registerInput(EInputAction.Main, this::processMainAction);
+        input.registerInput(EInputAction.EndTurn, this::processEndTurn);
+
+        actionIndicator = new Entity() {
+            @Override
+            public void registerEntity() {
+                Engine.getInstance().registerEntity(Layer.Indicators, this);
+
+                this.AddComponent(new RenderComponent(TextureManager.getInstance().getIndicator()));
+                this.setPosition(new Vector2(1, 1));
+            }
+
+            @Override
+            public void render(SpriteBatch batch, float deltaTime) {
+                Optional<RenderComponent> r = this.getComponent(RenderComponent.id);
+                if(r.get() != null) {
+                    // Vector2 worldPos = World.toWorldPos(this.getTransform().getPosition());
+                    batch.draw(
+                        r.get().getTexture(),
+                        this.getTransform().getPosition().x,
+                        this.getTransform().getPosition().y
+                    );
+                }
+            }
+        };
+
+        Engine.getInstance().registerTickable(this);
+        Gdx.input.setInputProcessor(input);
+
+        if(NetworkManager.isOffline()) {
+            search = new AStar();
+        }
+
+        instance = this;
+    }
+```
+Action indicator is our hover-over the world tile entity.
+
 The most basic interaction with the world is hovering over the world tiles. This will render a marker over the targeted tile:
 
 ```java
