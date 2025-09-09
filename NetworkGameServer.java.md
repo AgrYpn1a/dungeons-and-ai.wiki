@@ -91,4 +91,60 @@ There are also few of the server-side only methods, defined in the server class 
 		return EPlayerActionResult.NotEnoughActionPoints;
 	}
 ```
+This class will synchronise gameplay elements like player's action points, and the pawns are self synced through [[`NetworkPawn.java`]].
 
+Another interesting point is spawning of players:
+
+```java
+	public void spawnPawn(NetworkPawn netPawn, Vector2 location, UUID playerId, boolean isPlayer) {
+		logger.info("Called spawnPawn");
+
+		if(isPlayer) {
+            PlayerPawn pawnPlayer = new PlayerPawn(new PawnData(), location, false);
+			pawnPlayer.setShouldRender(false);
+
+			World.getInstance().spawn(pawnPlayer, location);
+
+			netPawn.possessPawn(pawnPlayer);
+			netPawns.add(netPawn);
+
+			try {
+				for(Map.Entry<UUID, INetworkGameClient> entry : clients.entrySet()) {
+					INetworkGameClient client = entry.getValue();
+					client.onSpawnPawn(netPawn.getId(), location, playerId, isPlayer);
+				}
+
+				// Initialise action points for first player
+				if(playerId.equals(currentPlayer)) {
+					pawnPlayer.consumeActionPoints(-Config.POINTS_PER_TURN);
+
+					for(Map.Entry<UUID, INetworkGameClient> entry : clients.entrySet()) {
+						INetworkGameClient currClient = entry.getValue();
+						// Sending negative points will increment them instead
+						currClient.onPlayerPawnActionPointsChange(netPawn.getId(), -Config.POINTS_PER_TURN);
+					}
+				}
+			} catch(Exception e) {}
+		}
+	}
+```
+And synchronising pawn states, for example:
+
+```java
+    public void updatePawnPosition(UUID netPawnId, Vector2 newPosition) throws RemoteException {
+		try {
+			for(Map.Entry<UUID, INetworkGameClient> entry : clients.entrySet()) {
+				INetworkGameClient client = entry.getValue();
+				client.onPawnPositionChange(netPawnId, newPosition);
+			}
+		} catch(Exception e) {
+			logger.error("[updatePawnPosition] " + e.getMessage());
+		}
+	}
+```
+
+For further reference on
+```java
+  client.onPawnPositionChange(netPawnId, newPosition);
+```
+see the [[`NetworkGameClient.java`]].
