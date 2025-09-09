@@ -49,3 +49,5 @@ Core logic is found here:
 ```
 
 It's important to note that the core pawn logic will run on server, clients are agnostic of it. A [`NetworkPawn`](NetworkPawn.java) will possess a regular pawn listen on the events (on server) and invoke required methods in order to synchronise the pawn's position and stats.
+
+From here, we have a mechanism to implement any kind of action, so it is now trivial to add loot or something else.
