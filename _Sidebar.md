@@ -10,3 +10,5 @@
    - [[NetworkGameClient.java]]
 
 ### [[Player, input, gameplay]]
+   - [[PlayerController.java]]
+   - [[PlayerInput.java]]
