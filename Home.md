@@ -43,8 +43,22 @@ Here are couple of screenshots from the battle:
 In this limited and demonstrative version of the game, we have the following gameplay "algorithm":
 
 - Players will connect to the server and server will chose a player that first connected as the first player
-- Gameplay is divided into turns, each player plays his own turn and when he has spent all action points or for whatever reason wants to end turn early he will press `q` in order to end his turn
+- Gameplay is divided into turns, each player plays his own turn and when he has spent all action points or for whatever reason wants to end turn early
+- Next player takes over and plays his turn
+- The game ends once a player has killed another player
+
+### How to move?
+When it is your turn you may select an unoccupied field on the terrain. The game will compute shortest path to your target and you have to click once more on the target tile to confirm the action. If possible, the player will start moving towards the target and action points will be spent.
+
+### How to end turn?
+Once you're ready to end turn press `q`. You may or may not spend all action points before ending turn.
+
+### How to attack?
+In order to engage in combat, you need to be positioned next to your opponent. An attack will cost you 2 action points and you would attack in a same way as you would order a player to move to a target field.
+
+# Conclusion
+The code and its organisation is far from perfect, but we tried to keep some standards. There is currently an open PR that will contain further changes, cleanup and refactoring. This project may serve as a basis to build a small engine from that will work well for turn based games that use grid based terrain. 
+
+There are couple of changes worth implementing in order to improve networking. Currently each action or information that we want to sync needs to be implemented through both `NetworkGameServer` and `NetworkGameClient` classes, but we could make it so that we send messages over the network that, once parsed, are understood in a correct way and update what is necessary. This way, we could have abstract network entities that know how to sync themselves. 
 
 
-
-# Final words
