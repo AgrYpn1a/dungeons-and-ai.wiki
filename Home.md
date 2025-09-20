@@ -27,6 +27,24 @@ Once the players are connected `GameMatch.java` takes over and creates an instan
 In order to demonstrate a search algorithm, or, in our case, a more appropriate name would be pathfinding algorithm we implemented A* that works in our world consisting that is represented by an NxN grid. Each player has only a limited number of actions points that are spent when moving or attacking, thus, player can move only a limited amount of tiles each turn. The algorithm will find a shortest path for the player, ignoring different tile costs, but avoiding obstacles. The algorithm is intentionally made "dumb" and will compute path not taking into account the cost of movement over different types of tiles. This is to make game more interesting.
 
 # Gameplay
+The project as it is does not have many gameplay elements, the game is kept very simple at its core. However, with a little bit of cleanup and refactor we could have a solid basis, or I dare to say, an engine that should be able to support many different additions to the gameplay. 
+
+In theory, we should be able to easily sync any gameplay / player information over the current networking system as well as add an NPC player that has its own turn, perhaps build a simple behaviour tree and give it a brain. 
+
+The following video is an overview of what we have so far:
+- https://www.youtube.com/watch?v=5Vwz1Q-SAQg&ab_channel=AgrYpn1a
+
+Here are couple of screenshots from the battle:
+
+![telegram-cloud-photo-size-4-5893511934563698718-y](https://github.com/user-attachments/assets/88e93e8a-1aee-47ac-8791-f8d86388cf60)
+![telegram-cloud-photo-size-4-5900262583770926104-y](https://github.com/user-attachments/assets/86f2de59-8840-4584-9f5e-93dc6d5c0dbc)
+
+## How does gameplay actually work
+In this limited and demonstrative version of the game, we have the following gameplay "algorithm":
+
+- Players will connect to the server and server will chose a player that first connected as the first player
+- Gameplay is divided into turns, each player plays his own turn and when he has spent all action points or for whatever reason wants to end turn early he will press `q` in order to end his turn
+
 
 
 # Final words
